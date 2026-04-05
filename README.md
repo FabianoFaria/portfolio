@@ -2,7 +2,7 @@
 
 > Full-stack personal portfolio site built with Laravel (API) + React (SPA) + Docker.
 
-**Current version:** `0.2.0`
+**Current version:** `0.3.0`
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Layer     | Technology              |
 |-----------|-------------------------|
-| Backend   | Laravel 9 (PHP 8.3)     |
+| Backend   | Laravel 10 (PHP 8.3)    |
 | Frontend  | React 19 + Vite         |
 | Database  | MySQL 8.0               |
 | Web server| Nginx (Alpine)          |
@@ -78,6 +78,13 @@ docker exec portfolio_php php artisan migrate
 
 ## Changelog
 
+### `0.3.0` — Dependency Security Upgrade
+- **Laravel 9 → 10.50.2** — resolves CVE-2025-27515 (File Validation Bypass)
+- **symfony/http-foundation → 6.4.35** — resolves CVE-2025-64500 (PATH_INFO auth bypass) and CVE-2024-50345 (open redirect)
+- **symfony/process → 6.4.33** — resolves CVE-2024-51736 (command hijack on Windows)
+- **monolog → 3.x**, **nunomaduro/collision → 7.x**, **spatie/laravel-ignition → 2.x** upgraded as required dependencies
+- PHP minimum requirement bumped to `^8.1` to match Docker image (PHP 8.3)
+
 ### `0.2.0` — Security Hardening + CI Pipeline
 - **Nginx:** Security headers (CSP, X-Frame-Options, HSTS, Referrer-Policy, Permissions-Policy), `server_tokens off`, blocked sensitive file extensions
 - **Laravel:** CORS locked to `FRONTEND_URL` env var, dual rate limiters (`api`: 60/min, `contact`: 5/min)
@@ -98,7 +105,7 @@ docker exec portfolio_php php artisan migrate
 
 | Pipeline | Status |
 |----------|--------|
-| CI       | [![CI](https://github.com/YOUR_USERNAME/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/portfolio/actions/workflows/ci.yml) |
+| CI       | [![CI](https://github.com/FabianoFaria/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/FabianoFaria/portfolio/actions/workflows/ci.yml) |
 | CD       | _Not yet implemented_ |
 
 ---
