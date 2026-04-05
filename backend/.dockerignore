@@ -1,0 +1,31 @@
+# ─── Secrets — must never enter the image ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Dev dependencies & tools ─────────────────────────────────────────────────
+vendor/
+node_modules/
+
+# ─── Local development artifacts ──────────────────────────────────────────────
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*
+
+# ─── Git & IDE ────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+.editorconfig
+
+# ─── Test suite (not needed at runtime) ───────────────────────────────────────
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# ─── Docker files (no need to copy these into the image) ──────────────────────
+Dockerfile
+docker-compose*.yml
+.dockerignore
